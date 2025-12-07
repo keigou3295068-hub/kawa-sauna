@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>川サウナ | テントサウナでととのうアウトドア体験</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="清流のほとりで楽しむテントサウナ。貸切・手ぶらOKの川サウナ体験で、心も体もととのう1日を。">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --accent: #f97316;
+      --bg: #f5f5f4;
+      --text: #1f2933;
+      --light: #ffffff;
+      --muted: #6b7280;
+      --border-radius-lg: 1.5rem;
+      --shadow-soft: 0 18px 40px rgba(15, 23, 42, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background: radial-gradient(circle at top, #e0f7fa 0, #f5f5f4 45%, #f3e8ff 100%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: rgba(245, 245, 244, 0.82);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      font-size: 1.1rem;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #e0f2fe, #0f766e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fefce8;
+      font-size: 0.8rem;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.4);
+    }
+
+    nav {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      padding: 0.4rem 0.6rem;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+
+    nav a:hover {
+      background: rgba(15, 118, 110, 0.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 12px 25px rgba(15, 118, 110, 0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px) scale(1.01);
+      box-shadow: 0 14px 32px rgba(15, 118, 110, 0.55);
+      filter: brightness(1.05);
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 8px 18px rgba(15, 118, 110, 0.4);
+    }
+
+    .hero {
+      padding: 3rem 0 2.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-copy-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+      color: var(--primary-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-copy-eyebrow span {
+      font-size: 0.8rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.1rem, 3vw + 1rem, 3rem);
+      line-height: 1.15;
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--primary-dark), var(--accent));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .badge-pill {
+      padding: 0.32rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.06);
+      border: 1px dashed rgba(15, 118, 110, 0.22);
+      font-size: 0.72rem;
+      color: var(--primary-dark);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      align-items: center;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.4rem;
+    }
+
+    .hero-meta strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      position: relative;
+      border-radius: 2rem;
+      overflow: hidden;
+      background: radial-gradient(circle at top, #e0f2fe, #0f172a);
+      padding: 0.35rem;
+      box-shadow: var(--shadow-soft);
+      isolation: isolate;
+    }
+
+    .hero-card-inner {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.98), rgba(8, 47, 73, 0.98));
+      border-radius: 1.7rem;
+      padding: 1.25rem 1.25rem 1.5rem;
+      color: #e5e7eb;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #a5f3fc;
+    }
+
+    .hero-card-tag {
+      font-size: 0.7rem;
+      padding: 0.25rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.35);
+      border: 1px solid rgba(34, 211, 238, 0.7);
+      color: #e0f2fe;
+    }
+
+    .hero-card-main {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-card-text h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-text p {
+      font-size: 0.82rem;
+      color: #cbd5f5;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-card-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.75rem;
+    }
+
+    .hero-chip {
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .hero-card-side {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 0, #fef9c3, #0f172a);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0.6rem;
+    }
+
+    .hero-card-side::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 10% 0%, rgba(248, 250, 252, 0.9), transparent 55%),
+        radial-gradient(circle at 80% 0%, rgba(248, 250, 252, 0.4), transparent 55%);
+      mix-blend-mode: screen;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .hero-illustration {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 230px;
+      border-radius: 1.1rem;
+      padding: 0.7rem;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 0.5rem;
+      color: #e5e7eb;
+      font-size: 0.7rem;
+    }
+
+    .hero-illustration-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      margin-bottom: 0.2rem;
+    }
+
+    .hero-illustration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+      padding: 0.15rem 0.45rem;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #a7f3d0;
+      font-size: 0.65rem;
+    }
+
+    .hero-illustration-bubble {
+      margin-top: 0.3rem;
+      padding: 0.3rem 0.4rem;
+      border-radius: 0.75rem;
+      background: rgba(15, 23, 42, 0.9);
+      color: #e5e7eb;
+    }
+
+    .hero-illustration-metrics {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .metric-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .metric-label {
+      font-size: 0.64rem;
+      color: #94a3b8;
+    }
+
+    .metric-value {
+      font-weight: 600;
+      font-size: 0.75rem;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 0.9rem;
+      font-size: 0.73rem;
+      color: #9ca3af;
+    }
+
+    .hero-card-footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .hero-card-footer-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35);
+    }
+
+    section {
+      padding: 2.2rem 0;
+    }
+
+    section:nth-of-type(even) {
+      background: rgba(248, 250, 252, 0.85);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 1.8rem;
+    }
+
+    .section-eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-description {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .feature-card {
+      background: rgba(255, 255, 255, 0.98);
+      border-radius: 1.3rem;
+      padding: 1rem;
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .feature-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.9rem;
+      background: rgba(15, 118, 110, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .feature-title {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .feature-text {
+      font-size: 0.85rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .feature-tag {
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.07);
+      align-self: flex-start;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.3rem;
+      align-items: flex-start;
+    }
+
+    .pricing-main {
+      background: #fefefe;
+      border-radius: 1.5rem;
+      padding: 1.2rem 1.2rem 1.1rem;
+      box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    .pricing-plan-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.8rem;
+    }
+
+    .pricing-plan-title {
+      font-size: 1.05rem;
+      font-weight: 600;
+    }
+
+    .pricing-badge {
+      font-size: 0.7rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      background: rgba(15, 118, 110, 0.08);
+      color: var(--primary-dark);
+      border: 1px dashed rgba(15, 118, 110, 0.45);
+    }
+
+    .pricing-price {
+      font-weight: 700;
+      font-size: 1.4rem;
+    }
+
+    .pricing-price span {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-left: 0.3rem;
+    }
+
+    .pricing-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+    }
+
+    .pricing-list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+      font-size: 0.85rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .pricing-list li {
+      display: flex;
+      gap: 0.4rem;
+      align-items: flex-start;
+    }
+
+    .pricing-list li::before {
+      content: "✓";
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      margin-top: 0.1rem;
+    }
+
+    .pricing-note {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .pricing-side {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .pricing-side-card {
+      padding: 0.9rem;
+      border-radius: 1.1rem;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .pricing-side-card h4 {
+      font-size: 0.9rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .pricing-side-card p {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    .access-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    .access-list {
+      list-style: none;
+      margin-top: 0.7rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .access-list li strong {
+      color: var(--text);
+    }
+
+    .map-placeholder {
+      border-radius: 1.5rem;
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+      background: repeating-linear-gradient(
+        135deg,
+        rgba(15, 118, 110, 0.02),
+        rgba(15, 118, 110, 0.02) 10px,
+        rgba(148, 163, 184, 0.08) 10px,
+        rgba(148, 163, 184, 0.08) 20px
+      );
+      padding: 0.9rem;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    .map-inner {
+      background: #0b1120;
+      border-radius: 1.2rem;
+      padding: 0.9rem;
+      color: #e5e7eb;
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 0.7rem;
+      font-size: 0.78rem;
+    }
+
+    .map-header {
+      font-size: 0.8rem;
+      margin-bottom: 0.4rem;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .map-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .map-chip {
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      font-size: 0.7rem;
+    }
+
+    .map-figure {
+      border-radius: 0.9rem;
+      background: radial-gradient(circle at 30% 0, #22d3ee, #020617);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .map-river {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, #0ea5e9 0%, #22d3ee 40%, #0369a1 100%);
+      clip-path: polygon(0 20%, 40% 10%, 70% 30%, 100% 25%, 100% 60%, 70% 70%, 40% 55%, 0 65%);
+      opacity: 0.9;
+      filter: blur(1px);
+    }
+
+    .map-spot {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      border: 2px solid #facc15;
+      background: #f97316;
+      top: 43%;
+      left: 52%;
+      box-shadow: 0 0 0 4px rgba(248, 250, 252, 0.6);
+    }
+
+    .map-label {
+      position: absolute;
+      top: 20%;
+      left: 8%;
+      padding: 0.18rem 0.5rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.8);
+      font-size: 0.66rem;
+      color: #e5e7eb;
+    }
+
+    .map-footer {
+      position: absolute;
+      bottom: 8%;
+      right: 7%;
+      font-size: 0.64rem;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+      font-size: 0.86rem;
+    }
+
+    .faq-item {
+      padding: 0.8rem 0.9rem;
+      border-radius: 1.1rem;
+      background: #fff;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .faq-q {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .faq-a {
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1.3rem;
+    }
+
+    .contact-card {
+      background: #fefefe;
+      border-radius: 1.5rem;
+      padding: 1.1rem 1.15rem;
+      box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+
+    form {
+      display: grid;
+      gap: 0.7rem;
+      font-size: 0.86rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.25rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.7rem;
+      border: 1px solid rgba(148, 163, 184, 0.7);
+      font: inherit;
+      background: rgba(248, 250, 252, 0.98);
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 1px rgba(15, 118, 110, 0.5);
+      background: #fff;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .contact-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+
+    .contact-side {
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .contact-side h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 0.3rem;
+    }
+
+    .contact-list li strong {
+      color: var(--text);
+    }
+
+    .contact-highlight {
+      padding: 0.7rem 0.9rem;
+      border-radius: 1rem;
+      background: rgba(15, 118, 110, 0.06);
+      border: 1px dashed rgba(15, 118, 110, 0.45);
+      color: var(--primary-dark);
+      font-size: 0.78rem;
+    }
+
+    footer {
+      padding: 1.4rem 0 1.6rem;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .pricing-grid,
+      .split-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 2.2rem;
+      }
+
+      .hero-card {
+        order: -1;
+      }
+
+      header {
+        position: static;
+      }
+
+      .header-inner {
+        height: auto;
+        padding: 0.7rem 0;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        display: none;
+      }
+
+      .features-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card-main {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .container {
+        padding: 0 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <div class="logo-mark">湯</div>
+        <span>川サウナ / River Sauna</span>
+      </div>
+      <nav>
+        <a href="#about">川サウナとは</a>
+        <a href="#features">楽しみ方</a>
+        <a href="#pricing">料金</a>
+        <a href="#access">アクセス</a>
+        <a href="#faq">よくある質問</a>
+        <button class="btn-primary" onclick="scrollToSection('contact')">
+          予約・お問い合わせ
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-copy-eyebrow">
+            <span>SAUNA × RIVER</span> 清流のほとりで「ととのう」
+          </div>
+          <h1 class="hero-title">
+            日常から30分。<br>
+            <em>川サウナ</em>で、ととのう休日。
+          </h1>
+          <p class="hero-subtitle">
+            清らかな川のせせらぎと、じんわりとしたテントサウナの熱。<br>
+            「自然の水風呂」でしか味わえない、ととのい体験を、手ぶらで気軽に。
+          </p>
+
+          <div class="hero-badges">
+            <div class="badge-pill">手ぶらOK（タオル・ポンチョ・チェア付き）</div>
+            <div class="badge-pill">1組貸切制で安心</div>
+            <div class="badge-pill">男女・カップル・友人同士歓迎</div>
+          </div>
+
+          <div class="hero-cta-row">
+            <button class="btn-primary" onclick="scrollToSection('contact')">
+              LINEで予約する
+            </button>
+            <span class="hero-note">※ご希望の日程・人数をお知らせください</span>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>営業日</strong>：土日・祝日（平日は応相談）</span>
+            <span><strong>時間</strong>：①10:00〜13:00 / ②14:00〜17:00</span>
+            <span><strong>定員</strong>：1組2〜6名様まで</span>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-header">
+              <div class="hero-card-title">KAWA SAUNA SESSION</div>
+              <div class="hero-card-tag">自然の水風呂スポット</div>
+            </div>
+            <div class="hero-card-main">
+              <div class="hero-card-text">
+                <h3>今日のコンディション</h3>
+                <p>
+                  静かに流れる川と、やわらかな日差し。外気浴にぴったりの日です。
+                </p>
+                <div class="hero-card-chips">
+                  <div class="hero-chip">水温 14〜16℃ 予定</div>
+                  <div class="hero-chip">外気温 20℃ 前後</div>
+                  <div class="hero-chip">初心者さん歓迎</div>
+                </div>
+                <div class="hero-illustration-bubble">
+                  「熱々のロウリュ → 川へダイブ → リクライニングチェアで空を眺める」
+                </div>
+              </div>
+              <div class="hero-card-side">
+                <div class="hero-illustration">
+                  <div>
+                    <div class="hero-illustration-title">テントサウナセット</div>
+                    <div class="hero-illustration-badge">✓ 手ぶらOK</div>
+                    <p style="margin-top:0.25rem;">
+                      ストーブ・薪・椅子・テント・サウナハットなど、<br>必要なものはすべてご用意。
+                    </p>
+                  </div>
+                  <div class="hero-illustration-metrics">
+                    <div class="metric-row">
+                      <span class="metric-label">サウナ室温</span>
+                      <span class="metric-value">80〜100℃</span>
+                    </div>
+                    <div class="metric-row">
+                      <span class="metric-label">1枠の目安</span>
+                      <span class="metric-value">3時間制</span>
+                    </div>
+                    <div class="metric-row">
+                      <span class="metric-label">おすすめコース</span>
+                      <span class="metric-value">3セット</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <span>
+                <span class="hero-card-footer-dot"></span>
+                本日の予約状況：残りわずか
+              </span>
+              <span>初めての方はスタッフが丁寧にご案内します</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About & Features -->
+    <section id="about">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">ABOUT</div>
+          <h2 class="section-title">川サウナとは？</h2>
+          <p class="section-description">
+            テントサウナの本場・北欧で生まれた「自然の中のサウナ」。<br>
+            ストーブで温めたサウナテントと、すぐそばを流れる川がつながることで生まれる、
+            特別なととのい体験です。
+          </p>
+        </div>
+
+        <div class="features-grid" id="features">
+          <article class="feature-card">
+            <div class="feature-icon">🌊</div>
+            <h3 class="feature-title">川がそのまま「水風呂」</h3>
+            <p class="feature-text">
+              プールとはまったく違う、やわらかな川の水。テントサウナでしっかり温まったあと、
+              そのまま川にザブンと入る瞬間は、一度体験するとクセになる気持ちよさです。
+            </p>
+            <span class="feature-tag">自然の水風呂体験</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🏕️</div>
+            <h3 class="feature-title">完全貸切のプライベート空間</h3>
+            <p class="feature-text">
+              1枠1組限定の貸切制なので、まわりを気にせず仲間と会話を楽しめます。
+              家族・カップル・友人同士はもちろん、サウナ仲間とのオフ会にもおすすめです。
+            </p>
+            <span class="feature-tag">1組2〜6名まで</span>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-icon">🔥</div>
+            <h3 class="feature-title">本格薪ストーブとロウリュ</h3>
+            <p class="feature-text">
+              サウナストーンにアロマ水をかけて楽しむ「ロウリュ」も可能。
+              薪ストーブだからこその柔らかい熱と、パチパチと燃える音で、五感からととのいます。
+            </p>
+            <span class="feature-tag">初心者も大歓迎</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">PLAN & PRICE</div>
+          <h2 class="section-title">ご利用プラン・料金</h2>
+          <p class="section-description">
+            手ぶらで気軽に楽しめるよう、必要なものはすべてご用意しています。<br>
+            初めての方でも、スタッフがしっかりとサポートします。
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="pricing-main">
+            <div class="pricing-plan-header">
+              <div>
+                <div class="pricing-plan-title">川サウナ 3時間 貸切プラン</div>
+                <div class="pricing-badge">手ぶらOK・薪代込み</div>
+              </div>
+              <div class="pricing-price">
+                18,000円<span>/ 1枠（税込）</span>
+              </div>
+            </div>
+            <p class="pricing-sub">
+              1組 2〜4名様におすすめの基本プランです。5〜6名様でのご利用も可能です（追加料金あり）。
+            </p>
+            <ul class="pricing-list">
+              <li>ご利用時間：3時間（①10:00〜13:00 / ②14:00〜17:00）</li>
+              <li>テントサウナ一式（テント・ストーブ・サウナストーン・薪）</li>
+              <li>インフィニティチェア・アウトドアチェア</li>
+              <li>サウナハット・サウナポンチョ（レンタル）</li>
+              <li>ミネラルウォーター 1人1本サービス</li>
+              <li>スタッフによる設営・片付け・使い方のレクチャー</li>
+            </ul>
+            <p class="pricing-note">
+              ※5〜6名様の場合は、お1人追加ごとに +2,000円となります。<br>
+              ※雨天・増水など、安全が確保できない場合は中止・日程変更のご相談をさせていただきます。
+            </p>
+          </div>
+
+          <div class="pricing-side">
+            <div class="pricing-side-card">
+              <h4>オプション</h4>
+              <p>
+                ・アロマロウリュ水 … +1,000円 / 枠<br>
+                ・サウナ後ドリンクセット … +500円 / 人<br>
+                ・バスタオルレンタル … +300円 / 枚
+              </p>
+            </div>
+            <div class="pricing-side-card">
+              <h4>お支払い方法</h4>
+              <p>
+                当日、現地にて現金またはPayPayでお支払いいただけます。<br>
+                企業様や団体様でのご利用の場合は、請求書払いのご相談も可能です。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access -->
+    <section id="access">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">ACCESS</div>
+          <h2 class="section-title">アクセス・開催場所</h2>
+          <p class="section-description">
+            都心からも日帰りで楽しめる、自然豊かな川辺で開催しています。<br>
+            お車でも、電車＋バスでもお越しいただけます。
+          </p>
+        </div>
+
+        <div class="split-grid">
+          <div>
+            <p class="access-text">
+              現在は<strong>神奈川県秦野市・水無川エリア</strong>を中心に開催しています。<br>
+              具体的な集合場所は、ご予約確定後にLINEにてお送りいたします。
+            </p>
+            <ul class="access-list">
+              <li><strong>車でお越しの方：</strong>東名高速「秦野中井IC」から約15分</li>
+              <li><strong>電車でお越しの方：</strong>小田急線「秦野駅」よりバスで約10〜15分</li>
+              <li><strong>駐車場：</strong>近隣の有料・無料駐車場をご案内します</li>
+            </ul>
+            <p class="access-text" style="margin-top:0.7rem;">
+              雨天・増水時は、安全のため開催エリアを変更する場合があります。その場合も、事前にご連絡いたします。
+            </p>
+          </div>
+
+          <div class="map-placeholder">
+            <div class="map-inner">
+              <div>
+                <div class="map-header">開催エリア（イメージ）</div>
+                <p>
+                  清流がゆるやかに流れる河原スペースの一角に、テントサウナを設営します。<br>
+                  人が少なく、落ち着いて過ごせるポイントを厳選しています。
+                </p>
+                <div class="map-chip-row">
+                  <span class="map-chip">川まで数秒</span>
+                  <span class="map-chip">日陰スペースあり</span>
+                  <span class="map-chip">トイレ徒歩圏内</span>
+                </div>
+              </div>
+              <div class="map-figure">
+                <div class="map-river"></div>
+                <div class="map-spot"></div>
+                <div class="map-label">テントサウナ設営エリア</div>
+                <div class="map-footer">※実際の地図ではありません</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">FAQ</div>
+          <h2 class="section-title">よくあるご質問</h2>
+          <p class="section-description">
+            初めての方からよくいただくご質問をまとめました。<br>
+            このほか気になる点があれば、お気軽にお問い合わせください。
+          </p>
+        </div>
+
+        <div class="faq-grid">
+          <div class="faq-item">
+            <div class="faq-q">Q. サウナ初心者でも大丈夫ですか？</div>
+            <div class="faq-a">
+              もちろん大丈夫です。ご利用前にスタッフがテントサウナの入り方や注意点を丁寧にご説明します。
+              体調に合わせて、無理のない範囲でお楽しみください。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q. 必要な持ち物はありますか？</div>
+            <div class="faq-a">
+              水着または濡れてもよい服装、サンダル、着替えがあると安心です。
+              タオルやサウナポンチョ、椅子などは基本的にこちらでご用意しています。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q. 悪天候のときはどうなりますか？</div>
+            <div class="faq-a">
+              大雨や強風、川の増水など、安全が確保できない場合は中止または日程変更のご相談をさせていただきます。
+              前日または当日の朝に判断し、ご連絡いたします。
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <div class="faq-q">Q. キャンセル料はかかりますか？</div>
+            <div class="faq-a">
+              お客様都合でのキャンセルは、開催3日前までは無料、前日・当日のキャンセルは料金の50〜100％を頂戴いたします。
+              天候理由による中止の場合はキャンセル料は発生しません。
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-eyebrow">RESERVE</div>
+          <h2 class="section-title">ご予約・お問い合わせ</h2>
+          <p class="section-description">
+            ご予約・ご質問は、下記フォームまたは公式LINEよりお気軽にご連絡ください。<br>
+            日程・人数・ご希望の時間帯などをお知らせいただくとスムーズです。
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <form>
+              <div>
+                <label for="name">お名前</label>
+                <input type="text" id="name" name="name" placeholder="例）山田 太郎" />
+              </div>
+              <div>
+                <label for="email">メールアドレス</label>
+                <input type="email" id="email" name="email" placeholder="例）example@example.com" />
+              </div>
+              <div>
+                <label for="date">ご希望日</label>
+                <input type="date" id="date" name="date" />
+              </div>
+              <div>
+                <label for="people">ご利用人数</label>
+                <select id="people" name="people">
+                  <option value="">選択してください</option>
+                  <option value="2">2名</option>
+                  <option value="3">3名</option>
+                  <option value="4">4名</option>
+                  <option value="5">5名</option>
+                  <option value="6">6名</option>
+                </select>
+              </div>
+              <div>
+                <label for="message">お問い合わせ内容</label>
+                <textarea id="message" name="message" placeholder="例）○月○日（土）の午後枠を4名で予約希望です。"></textarea>
+              </div>
+              <div>
+                <button type="button" class="btn-primary">
+                  送信する（デモ）
+                </button>
+              </div>
+              <p class="contact-note">
+                ※このフォームはデモです。実際の運用では、送信先メールアドレスやLINE公式アカウントへのリンクを設定してください。
+              </p>
+            </form>
+          </div>
+
+          <div class="contact-side">
+            <div>
+              <h4>公式LINEでのご予約がおすすめ</h4>
+              <p>
+                日程のご相談や当日の連絡など、スムーズにやりとりができるため、
+                公式LINEからのご予約をおすすめしています。
+              </p>
+              <div class="contact-highlight">
+                「川サウナ予約希望」とメッセージを送っていただき、<br>
+                ・お名前<br>
+                ・ご希望の日程・時間帯<br>
+                ・ご利用人数<br>
+                をお知らせください。
+              </div>
+            </div>
+            <div>
+              <h4>運営情報</h4>
+              <ul class="contact-list">
+                <li><strong>屋号：</strong>川サウナ（仮）</li>
+                <li><strong>エリア：</strong>神奈川県秦野市 水無川周辺</li>
+                <li><strong>営業時間：</strong>10:00〜17:00（土日祝）</li>
+                <li><strong>メール：</strong>info@example.com</li>
+              </ul>
+              <p class="contact-note" style="margin-top:0.4rem;">
+                ※実際の開業時には、屋号・連絡先・利用規約・注意事項などを追記してください。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 川サウナ / River Sauna. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">ページ上部へ戻る</a>
+        <a href="#">利用規約（準備中）</a>
+        <a href="#">プライバシーポリシー（準備中）</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  function scrollToSection(id) {
+    var el = document.getElementById(id);
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+</script>
+</body>
+</html>
